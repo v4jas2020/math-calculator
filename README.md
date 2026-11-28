@@ -8,7 +8,7 @@ Instead of simply providing an answer, it explains the calculations using clear 
 
 Developed by **[Vėjas Kašėta](https://github.com/v4jas2020)** as a Hack Club project.
 
-### Development progress — Week 5
+### Development progress — Week 6
 
 **8 of 18 planned calculators available (44%)** — 6 functional, 2 in beta, 10 planned.
 
@@ -16,7 +16,7 @@ Developed by **[Vėjas Kašėta](https://github.com/v4jas2020)** as a Hack Club 
 
 `████████░░░░░░░░░░` **8 / 18**
 
-*Progress measures calculator availability, not overall project completion. Week 5 is archived at this README update; further improvements can continue in future weeks.*
+*Progress measures calculator availability, not overall project completion. Week 5 is archived; Week 6 development is underway.*
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
@@ -32,7 +32,7 @@ Developed by **[Vėjas Kašėta](https://github.com/v4jas2020)** as a Hack Club 
 
 ## Weekly versions for reviewers
 
-[**Open the version selection**](https://math-calculator-gold.vercel.app/) — Week 2, Week 3, and the [Week 4 archived website](https://math-calculator-rmv2enz3a-v4jas2020s-projects.vercel.app/) are preserved. The main website may continue to change after this snapshot.
+[**Open the version selection**](https://math-calculator-gold.vercel.app/) — Week 2, Week 3, [Week 4](https://math-calculator-rmv2enz3a-v4jas2020s-projects.vercel.app/), and [Week 5](https://math-calculator-week5-v4jas2020s-projects.vercel.app/) are archived. **Week 6** is the current development version.
 
 ## Features
 
@@ -66,7 +66,7 @@ Developed by **[Vėjas Kašėta](https://github.com/v4jas2020)** as a Hack Club 
 | Logarithms | Planned |
 | Universal Math Solver | Planned |
 
-*Statuses match the [calculator catalog](https://math-calculator-gold.vercel.app/calculators.html) at the end of Week 5.*
+*Starting Week 6 statuses match the [calculator catalog](https://math-calculator-gold.vercel.app/calculators.html). The archived Week 5 version remains unchanged.*
 
 ## Technologies
 
@@ -133,4 +133,4 @@ If Math Calculators is useful to you, consider [starring the repository](https:/
 
 *Created as a Hack Club project.*
 
-**Development began during Hack Club Terra Weeks 2 and 3. Week 5 is now archived; more calculators, explanations, and mobile improvements remain planned.**
+**Development began during Hack Club Terra Weeks 2 and 3. Week 5 is archived and Week 6 is underway, with more calculators, explanations, and mobile improvements planned.**
