@@ -73,6 +73,7 @@ def solve_percentages(equation):
     else:
         if a <= 0:
             raise ValueError("The original value must be positive.")
+
         difference = b - a
         add_step(
             "percentageStepDifference",
@@ -82,21 +83,21 @@ def solve_percentages(equation):
         add_step(
             "percentageStepFormula",
             rf"\frac{{{as_latex(difference)}}}"
-            rf"={{{as_latex(a)}}}\cdot100\%"
+            rf"{{{as_latex(a)}}}\cdot100\%"
         )
         answer = difference / a * 100
-        is_percent = operation in ("what_percent", "change")
-        final_latex = as_latex(answer) + (r"\%" if is_percent else "")
-        display_answer = as_text(answer) + ("%" if is_percent else "")
+    is_percent = operation in ("what_percent", "change")
+    final_latex = as_latex(answer) + (r"\%" if is_percent else "")
+    display_answer = as_text(answer) + ("%" if is_percent else "")
 
-        add_step("percentageStepResult", final_latex)
-        return {
-            "type": "percentage",
-            "operation": operation,
-            "answer": display_answer,
-            "final_latex": final_latex,
-            "steps": steps,
-        }
+    add_step("percentageStepResult", final_latex)
+    return {
+        "type": "percentage",
+        "operation": operation,
+        "answer": display_answer,
+        "final_latex": final_latex,
+        "steps": steps,
+    }
 
 
 
