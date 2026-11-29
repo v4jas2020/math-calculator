@@ -23,6 +23,25 @@ def as_latex(number):
         rf"{sign}\frac{{{abs(number.numerator)}}}"
         rf"{{{number.denominator}}}"
     )
+def as_decimal(number):
+    denominator = number.denominator
+    twos = fives = 0
+    while denominator % 2 == 0:
+        denominator //= 2
+        twos += 1
+    while denominator % 5 == 0:
+        denominator //= 5
+        fives += 1
+    digits = max(twos, fives)
+    if denominator != 1 or digits > 12:
+        return None
+    scaled = abs(number.numerator) * (10 ** digits) // number.denominator
+    text = str(scaled).zfill(digits + 1)
+
+    if digits:
+        text = text[:-digits] + "." + text[-digits:]
+        text = text.rstrip("0").rstrip(".")
+    return ("-" if number < 0 else "") + text
 def solve_percentages(equation):
     if not isinstance(equation, str) or len(equation) > 160:
         raise ValueError("Invalid percentage expression.")
@@ -51,7 +70,7 @@ def solve_percentages(equation):
             raise ValueError("The total cannot be zero.")
         add_step(
             "percentageStepFormula",
-            rf"\frac{{{as_latex(a)}}}{{as_latex(b)}}\cdot100\%"
+            rf"\frac{{{as_latex(a)}}}{{{as_latex(b)}}}\cdot100\%" # Again I cannot properly write these complex ones without looking at docs every 2seconds.
         )
         answer = a / b * 100
     elif operation in ("increase", "decrease"):
@@ -87,8 +106,17 @@ def solve_percentages(equation):
         )
         answer = difference / a * 100
     is_percent = operation in ("what_percent", "change")
-    final_latex = as_latex(answer) + (r"\%" if is_percent else "")
-    display_answer = as_text(answer) + ("%" if is_percent else "")
+
+    if is_percent:
+        decimal = as_decimal(answer)
+        formatted = decimal if decimal is not None else as_text(answer)
+        final_latex = (
+            decimal if decimal is not None else as_latex(answer)
+        ) + r"\%"
+        display_answer = formatted + "%"
+    else:
+        final_latex = as_latex(answer)
+        display_answer = as_text(answer)
 
     add_step("percentageStepResult", final_latex)
     return {

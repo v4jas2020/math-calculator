@@ -10,7 +10,7 @@ class PercentageTests(unittest.TestCase):
     def test_percentage_of_number(self):
         self.check("of|20|150", "30")
     def test_what_percentage(self):
-        self.check("what_percent|25|200", "25/2%")
+        self.check("what_percent|25|200", "12.5%")
     def test_increase(self):
         self.check("increase|80|15", "92")
     def test_decrease(self):
