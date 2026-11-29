@@ -95,7 +95,7 @@ def solve_percentages(equation):
         "type": "percentage",
         "operation": operation,
         "answer": display_answer,
-        "final_latex": final_latex,
+        "final_answer_latex": final_latex,
         "steps": steps,
     }
 
