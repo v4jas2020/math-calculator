@@ -21,6 +21,13 @@ class PercentageTests(unittest.TestCase):
         self.check("of|12.5|80", "10")
     def test_zero_total(self):
         with self.assertRaises(ValueError):
+            solve_percentages("what_percent|25|0")
+    def test_zero_original(self):
+        with self.assertRaises(ValueError):
+            solve_percentages("change|0|100")
+    def test_invalid_operation(self):
+        with self.assertRaises(ValueError):
             solve_percentages("unknown|20|100")
+
 if __name__ == "__main__":
     unittest.main()

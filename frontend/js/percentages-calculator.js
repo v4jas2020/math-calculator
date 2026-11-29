@@ -44,14 +44,6 @@ if (percentageForm) {
         }
         stepsBox.replaceChildren();
         answerBox.replaceChildren();
-    }
-    async function render(result) {
-        await waitForMathJax();
-        if (window.MathJax.typesetClear) {
-            window.MathJax.typesetClear([stepsBox, answerBox]);
-        }
-        stepsBox.replaceChildren();
-        answerBox.replaceChildren();
         result.steps.forEach((step, index) => {
             const section = document.createElement("section");
             section.className = "percentage-step";
