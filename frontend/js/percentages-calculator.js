@@ -115,6 +115,8 @@ if (percentageForm) {
     );
     document.getElementById("percentage-copy").addEventListener(
         "click", async () => {
+            if (!lastResult || resultSection.hidden) return;
+
             try {
                 await navigator.clipboard.writeText(lastResult.answer);
                 copyStatus.textContent = t("copied");

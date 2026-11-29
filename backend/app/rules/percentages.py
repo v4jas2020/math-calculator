@@ -21,6 +21,7 @@ def as_latex(number):
     sign = "-" if number < 0 else ""
     return (
         rf"{sign}\frac{{{abs(number.numerator)}}}"
+        rf"{{{number.denominator}}}"
     )
 def solve_percentages(equation):
     if not isinstance(equation, str) or len(equation) > 160:
@@ -76,21 +77,14 @@ def solve_percentages(equation):
         add_step(
             "percentageStepDifference",
             rf"{as_latex(b)}-{as_latex(a)}"
-            rf"={as_latex(a)}}}\cdot100\%"
+            rf"={as_latex(difference)}"
+        )
+        add_step(
+            "percentageStepFormula",
+            rf"\frac{{{as_latex(difference)}}}"
+            rf"={{{as_latex(a)}}}\cdot100\%"
         )
         answer = difference / a * 100
-    is_percent = operation in ("what_percent", "change")
-    final_latex = as_latex(answer) + (r"\%" if is_percent else "")
-    display_answer = as_text(answer) + ("%" if is_percent else "")
-
-    add_step("percentageStepResult", final_latex)
-    return {
-        "type": "percentages",
-        "operation": operation,
-        "answer": display_answer,
-        "final_answer_latex": final_latex,
-        "steps": steps,
-    }
 
 
 
