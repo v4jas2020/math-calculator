@@ -1,0 +1,26 @@
+import unittest
+from backend.app.rules.percentages import solve_percentages
+
+class PercentageTests(unittest.TestCase):
+    def check(self, expression, expected):
+        result = solve_percentages(expression)
+        self.assertEqual(result["answer"], expected)
+        self.assertTrue(result["steps"])
+        self.assertTrue(result["final_answer_latex"])
+    def test_percentage_of_number(self):
+        self.check("of|20|150", "30")
+    def test_what_percentage(self):
+        self.check("what_percent|25|200", "25/2%")
+    def test_increase(self):
+        self.check("increase|80|15", "92")
+    def test_decrease(self):
+        self.check("decrease|200|10", "180")
+    def test_percentage_change(self):
+        self.check("change|50|65", "30%")
+    def test_decimal_input(self):
+        self.check("of|12.5|80", "10")
+    def test_zero_total(self):
+        with self.assertRaises(ValueError):
+            solve_percentages("unknown|20|100")
+if __name__ == "__main__":
+    unittest.main()

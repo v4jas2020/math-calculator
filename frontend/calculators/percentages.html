@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="percentagePageTitle">Percentages Calculator</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header>
+    <div class="language-switcher">
+        <button type="button" data-language="en"
+                aria-label="English">🇬🇧</button>
+        <button type="button" data-language="lt"
+                aria-label="Lietuvių">🇱🇹</button>
+    </div>
+    <div class="calculator-page-title">
+        <h1 data-i18n="percentageHeading">Percentages</h1>
+        <span class="status-badge status--beta">BETA</span>
+    </div>
+    <a href="../calculators.html" data-i18n="backToCalculators">Back to Calculators</a>
+</header>
+
+<hr>
+
+<main>
+    <h2 data-i18n="percentageEnter">Calculate percentages</h2>
+    <p data-i18n="percentageIntro">Choose an operation and enter two numbers.</p>
+
+    <form id="percentage-form">
+        <label for="percentage-operation" data-i18n="percentageOperation">Operation</label>
+        <select id="percentage-operation">
+            <option value="of" data-i18n="percentageOf">Percentage of a number</option>
+            <option value="what_percent" data-i18n="percentageWhat">What percentage?</option>
+            <option value="increase" data-i18n="percentageIncrease">Percent increase</option>
+            <option value="decrease" data-i18n="percentageDecrease">Percentage decrease</option>
+            <option value="change" data-i18n="percentageChange">Percentage change</option>
+        </select>
+        <label for="percentage-a" id="percentage-label-a">Percentage (%)</label>
+        <input id="percentage-a" type="number" step="any" required
+               inputmode="decimal" placeholder="20">
+        <label for="percentage-b" id="percentage-label-b">Number</label>
+        <input id="percentage-b" type="number" step="any" required
+               inputmode="decimal" placeholder="150">
+        <button type="submit" data-i18n="calculate">Calculate</button>
+        <button type="button" id="percentage-clear"
+                data-i18n="clearEquation">Clear</button>
+    </form>
+
+    <p id="percentage-error" role="alert"></p>
+
+    <h3 data-i18n="examples">Examples</h3>
+    <div class="percentage-examples">
+        <button type="button" class="percentage-example"
+                data-mode="of" data-a="20" data-b="150">
+            20% of 150
+        </button>
+        <button type="button" class="percentage-example"
+                data-mode="what_percent" data-a="25" data-b="200">
+            25/200
+        </button>
+        <button type="button" class="percentage-example"
+                data-mode="increase" data-a="80" data-b="15">
+            80 + 15%
+        </button>
+        <button type="button" class="percentage-example"
+                data-mode="decrease" data-a="200" data-b="10">
+            200 - 10%
+        </button>
+    </div>
+
+    <section id="percentage-result" hidden aria-live="polite">
+        <h2 data-i18n="stepByStep">Step-by-step solution</h2>
+        <div id="percentage-steps"></div>
+        <h3 data-i18n="percentageFinal">Final Answer</h3>
+        <div id="percentage-answer"></div>
+        <button type="button" id="percentage-copy"
+                data-i18n="copyAnswer">Copy answer</button>
+        <span id="percentage-copy-status" role="status"></span>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p data-i18n="developerCredit">
+        Developed and maintained by Vėjas Kašėta. ( v4jas on github )
+    </p>
+    <p>
+        <span data-i18n="sourceCode">Source code:</span>
+        <a href="https://github.com/v4jas2020/math-calculator"
+           target="_blank"
+           rel="noopener noreferrer">
+           Github
+        </a>
+        — <span data-i18n="starRepository">Make sure to star it on GitHub!</span>
+    </p>
+</footer>
+
+<script src="../js/translations.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/render-steps.js"></script>
+<script src="../js/percentages-calculator.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 
 from ..rules.equations import solve_quadratic
-from ..rules.fractions import solve_fractions
+from ..rules.fractions_rules import solve_fractions
 from ..rules.linear import solve_linear
 from ..rules.expand import solve_expand
 from ..rules.like_terms import solve_like_terms
@@ -8,6 +8,7 @@ from ..rules.factorise import solve_factorise
 from ..rules.add_subtract import solve_add_subtract
 from ..rules.square_roots import solve_square_roots
 from ..rules.powers import solve_powers
+from ..rules.percentages import solve_percentages
 
 SOLVERS = {
     "quadratic": solve_quadratic,
@@ -19,6 +20,7 @@ SOLVERS = {
     "add_subtract": solve_add_subtract,
     "square_roots": solve_square_roots,
     "powers": solve_powers,
+    "percentages": solve_percentages,
 }
 
 

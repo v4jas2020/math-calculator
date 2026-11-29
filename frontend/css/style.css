@@ -1442,3 +1442,119 @@ body:not(.home-page) > header {
         transition:none;
     }
 }
+#percentage-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 620px;
+}
+#percentage-form label {
+    font-weight: 600;
+}
+#percentage-form input,
+#percentage-form select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #d5d5d5);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text, #242424);
+    font: inherit;
+    box-sizing: border-box;
+}
+#percentage-form button,
+#percentage-copy {
+    min-height: 44px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #333;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+#percentage-form button[type="button"] {
+    background: #fff;
+    color: #333;
+}
+#percentage-form button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+#percentage-error {
+    color: #a12626;
+    margin: 12px 0;
+}
+#percentage-error:empty,
+#percentage-result[hidden] {
+    display: none;
+}
+.percentage-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 30px;
+}
+.percentage-examples {
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    background: #fff;
+    color: #242424;
+    font: inherit;
+    cursor: pointer;
+}
+.percentage-example:hover {
+    background: #f1f1f1;
+    border-color: #999;
+}
+#percentage-result {
+    margin-top: 30px;
+}
+#percentage-steps {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 360px), 1fr)
+    );
+    gap: 16px 24px;
+}
+.percentage-step {
+    min-width: 0;
+    padding: 14px 0;
+    border-top: 1px solid #ddd;
+}
+.percentage-step h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+.percentage-math {
+    overflow-x: auto;
+    font-size: 19px;
+}
+#percentage-answer {
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    background: #ebebeb;
+    border-left: 3px solid #333;
+    border-radius: 0 8px 8px 0;
+    overflow-x: auto;
+    font-size: 22px;
+}
+#percentage-copy-status {
+    margin-left: 12px;
+    color: #666;
+}
+@media (max-width: 650px) {
+    #percentage-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    #percentage-answer {
+        padding: 12px;
+        font-size: 19px;
+    }
+}

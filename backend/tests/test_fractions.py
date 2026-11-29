@@ -1,7 +1,7 @@
 
 import unittest
 
-from backend.app.rules.fractions import solve_fractions
+from backend.app.rules.fractions_rules import solve_fractions
 
 
 class FractionTests(unittest.TestCase):
