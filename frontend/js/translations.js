@@ -324,7 +324,7 @@ const translations = {
         percentageStepResult: "Supaprastiname rezultatą",
         "The total cannot be zero.": "Visuma negali būti lygi nuliui.",
         "The original value must be positive.": "Pradinė reikšmė turi būti teigiama.",
-        "The percentage cannot be negative": "Procentai negali būti neigiami.",
+        "The percentage cannot be negative.": "Procentai negali būti neigiami.",
         "Enter valid numbers (up to 6 decimal places).": "Įveskite tinkamus skaičius (iki 6 skaitmenų po kablelio).",
         "Please use smaller numbers.": "Naudokite mažesnikus skaičius.",
         "Invalid percentage expression.": "Netinkamas procentų reiškinys.",

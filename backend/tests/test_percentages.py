@@ -29,5 +29,16 @@ class PercentageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             solve_percentages("unknown|20|100")
 
+    # TESTING EDGE CASES AS RECOMENDED BY CODEX #
+    def test_negative_percentage_change(self):
+        self.check("change|100|75", "-25")
+    def test_zero_percentage(self):
+        self.check("of|0|150", "0")
+    def test_repeating_percentage(self):
+        self.check("what_percent|1|3", "100/3%")
+    def test_negative_percentage_rejected(self):
+        with self.assertRaises(ValueError):
+            solve_percentages("increase|100|-20")
+
 if __name__ == "__main__":
     unittest.main()

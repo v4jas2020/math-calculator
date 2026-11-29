@@ -120,7 +120,7 @@ def solve_percentages(equation):
 
     add_step("percentageStepResult", final_latex)
     return {
-        "type": "percentage",
+        "type": "percentages",
         "operation": operation,
         "answer": display_answer,
         "final_answer_latex": final_latex,

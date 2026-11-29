@@ -36,6 +36,8 @@ if (percentageForm) {
         if (window.MathJax?.typesetClear) {
             window.MathJax.typesetClear([stepsBox, answerBox]);
         }
+        stepsBox.replaceChildren();
+        answerBox.replaceChildren();
     }
     async function render(result) {
         await waitForMathJax();
